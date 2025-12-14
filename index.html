@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TariffPilot - AI Customs & Trade Compliance Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --light-blue: #e8f0fe;
+            --dark-blue: #0d47a1;
+            --text-dark: #202124;
+            --text-light: #5f6368;
+            --white: #ffffff;
+            --border-color: #dadce0;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafd;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 3px;
+        }
+        
+        .cta-button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary-blue);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .hero-video-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 350px;
+        }
+        
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .video-overlay h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Main Content Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5% 4rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2.5rem;
+        }
+        
+        /* Sidebar Filter */
+        .sidebar {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .filter-group h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        .filter-count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+        
+        /* Cards Grid */
+        .cards-section h2 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+        }
+        
+        .card-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-features li {
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-features i {
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+        
+        .card-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        /* Google Cloud Integration Section */
+        .google-cloud-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 3rem 5%;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        
+        .google-cloud-section h2 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+        }
+        
+        .google-cloud-section p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .google-cloud-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .google-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background-color: #f8fafd;
+            min-width: 140px;
+            transition: transform 0.3s;
+        }
+        
+        .google-badge:hover {
+            transform: translateY(-5px);
+        }
+        
+        .google-badge i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .google-badge span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .footer-column h4 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .copyright {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            
+            .hero-content p {
+                max-width: 100%;
+            }
+            
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .google-cloud-badges {
+                gap: 1rem;
+            }
+            
+            .google-badge {
+                min-width: 120px;
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-video-container {
+                height: 250px;
+            }
+            
+            .hero-badge {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>TariffPilot</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Solution</a></li>
+                <li><a href="#">Industries</a></li>
+                <li><a href="#">Google Cloud</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <button class="cta-button">
+                <i class="fas fa-cloud-upload-alt"></i>
+                Start Free Trial
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fab fa-google-cloud"></i>
+                <span>Built on Google Cloud Platform</span>
+            </div>
+            <h1>AI-Powered <span>Customs & Trade Compliance</span> Platform</h1>
+            <p>Automate tariff classification and export control screening with Google Cloud AI/ML. Reduce manual work by 90% and ensure regulatory compliance for international trade.</p>
+            <button class="cta-button">
+                <i class="fas fa-play-circle"></i>
+                Watch Demo
+            </button>
+        </div>
+        <div class="hero-video-container">
+            <video class="hero-video" controls poster="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                <source src="https://www.tariffpilot.com/assets/hero_video_de.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay">
+                <h3>See TariffPilot in Action</h3>
+                <p>AI-driven classification in seconds</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar Filter -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-filter"></i> Filter Solutions</h3>
+            
+            <div class="filter-group">
+                <h4>Industry</h4>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="automotive" checked>
+                        <label for="automotive">Automotive</label>
+                        <span class="filter-count">12</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="manufacturing" checked>
+                        <label for="manufacturing">Manufacturing</label>
+                        <span class="filter-count">18</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="logistics" checked>
+                        <label for="logistics">Logistics</label>
+                        <span class="filter-count">9</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="retail" checked>
+                        <label for="retail">Retail & Wholesale</label>
+                        <span class="filter-count">14</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="electronics">
+                        <label for="electronics">Electronics</label>
+                        <span class="filter-count">7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h4>Solution Type</h4>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="classification" checked>
+                        <label for="classification">Tariff Classification</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="export-control" checked>
+                        <label for="export-control">Export Control</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="compliance">
+                        <label for="compliance">Compliance Reporting</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="integration">
+                        <label for="integration">System Integration</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h4>Google Cloud Services</h4>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="ai-ml" checked>
+                        <label for="ai-ml">AI/ML</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cloud-run" checked>
+                        <label for="cloud-run">Cloud Run</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cloud-sql">
+                        <label for="cloud-sql">Cloud SQL</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="storage">
+                        <label for="storage">Cloud Storage</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="cta-button" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                <i class="fas fa-sync-alt"></i>
+                Apply Filters
+            </button>
+        </aside>
+
+        <!-- Cards Grid -->
+        <main class="cards-section">
+            <h2>TariffPilot Solutions</h2>
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="card-title">AI Classification Engine</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Uses Google Cloud AI/ML to analyze product descriptions and generate accurate tariff codes in seconds, 10x faster than manual classification.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> NLP-powered description analysis</li>
+                            <li><i class="fas fa-check-circle"></i> EZT-Online database integration</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time classification results</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">Google Cloud AI</span>
+                            <span class="tag">NLP</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="card-title">Export Control Screening</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Automated export control classification ensuring compliance with international regulations and embargo lists.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Automated regulation checks</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time sanction screening</li>
+                            <li><i class="fas fa-check-circle"></i> Audit-ready documentation</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">Compliance</span>
+                            <span class="tag">Security</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="card-title">Google Cloud Integration</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Built entirely on Google Cloud Platform for scalability, security, and global accessibility.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Cloud Run for serverless compute</li>
+                            <li><i class="fas fa-check-circle"></i> Cloud SQL for managed database</li>
+                            <li><i class="fas fa-check-circle"></i> Global CDN deployment</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">GCP</span>
+                            <span class="tag">Cloud Native</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-title">Analytics & Reporting</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Comprehensive dashboard with analytics on classification accuracy, processing times, and compliance metrics.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Real-time performance metrics</li>
+                            <li><i class="fas fa-check-circle"></i> Custom reporting</li>
+                            <li><i class="fas fa-check-circle"></i> Data export capabilities</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">Analytics</span>
+                            <span class="tag">Dashboard</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="card-title">Workflow Automation</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Streamline customs declaration processes with automated workflows and integration capabilities.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> API-first architecture</li>
+                            <li><i class="fas fa-check-circle"></i> ERP/CRM integrations</li>
+                            <li><i class="fas fa-check-circle"></i> Multi-user collaboration</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">Automation</span>
+                            <span class="tag">API</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="card-title">Compliance Training</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Training modules and resources to help your team understand international trade regulations.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Interactive learning modules</li>
+                            <li><i class="fas fa-check-circle"></i> Certification programs</li>
+                            <li><i class="fas fa-check-circle"></i> Regulatory updates</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-tags">
+                            <span class="tag">Training</span>
+                            <span class="tag">Education</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary-blue);"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Google Cloud Integration Section -->
+    <section class="google-cloud-section">
+        <h2>Powered by Google Cloud</h2>
+        <p>TariffPilot leverages the full capabilities of Google Cloud Platform to deliver a scalable, secure, and intelligent trade compliance solution.</p>
+        
+        <div class="google-cloud-badges">
+            <div class="google-badge">
+                <i class="fab fa-google"></i>
+                <span>Google Cloud AI</span>
+            </div>
+            <div class="google-badge">
+                <i class="fas fa-running"></i>
+                <span>Cloud Run</span>
+            </div>
+            <div class="google-badge">
+                <i class="fas fa-database"></i>
+                <span>Cloud SQL</span>
+            </div>
+            <div class="google-badge">
+                <i class="fas fa-save"></i>
+                <span>Cloud Storage</span>
+            </div>
+            <div class="google-badge">
+                <i class="fas fa-network-wired"></i>
+                <span>Compute Engine</span>
+            </div>
+            <div class="google-badge">
+                <i class="fas fa-user-shield"></i>
+                <span>Cloud IAM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>TariffPilot</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Solutions</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customs Classification</a></li>
+                    <li><a href="#">Export Control</a></li>
+                    <li><a href="#">Compliance Automation</a></li>
+                    <li><a href="#">Google Cloud Integration</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Sales</a></li>
+                    <li><a href="#">Contact Form</a></li>
+                    <li><a href="#">ulrich@tariffpilot.tech</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 TariffPilot. All rights reserved. Built on Google Cloud Platform.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterCheckboxes = document.querySelectorAll('.filter-option input');
+            const applyFiltersBtn = document.querySelector('.cta-button[style*="width: 100%"]');
+            const cards = document.querySelectorAll('.card');
+            
+            // Filter cards based on selected filters
+            function filterCards() {
+                const selectedIndustries = [];
+                const selectedTypes = [];
+                const selectedServices = [];
+                
+                // Get selected filters
+                filterCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        const id = checkbox.id;
+                        if (['automotive', 'manufacturing', 'logistics', 'retail', 'electronics'].includes(id)) {
+                            selectedIndustries.push(id);
+                        } else if (['classification', 'export-control', 'compliance', 'integration'].includes(id)) {
+                            selectedTypes.push(id);
+                        } else if (['ai-ml', 'cloud-run', 'cloud-sql', 'storage'].includes(id)) {
+                            selectedServices.push(id);
+                        }
+                    }
+                });
+                
+                // Show/hide cards based on filters
+                cards.forEach(card => {
+                    const cardTags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase());
+                    let shouldShow = true;
+                    
+                    // Check if card matches any selected industry (simplified logic)
+                    if (selectedIndustries.length > 0) {
+                        const cardHasIndustry = cardTags.some(tag => 
+                            selectedIndustries.some(industry => tag.includes(industry))
+                        );
+                        if (!cardHasIndustry) shouldShow = false;
+                    }
+                    
+                    // Show/hide card
+                    card.style.display = shouldShow ? 'block' : 'none';
+                });
+            }
+            
+            // Add event listeners to filter checkboxes
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', filterCards);
+            });
+            
+            // Apply filters button
+            if (applyFiltersBtn) {
+                applyFiltersBtn.addEventListener('click', filterCards);
+            }
+            
+            // Demo button functionality
+            const demoButton = document.querySelector('.cta-button:nth-of-type(2)');
+            if (demoButton) {
+                demoButton.addEventListener('click', function() {
+                    const video = document.querySelector('.hero-video');
+                    video.play();
+                    video.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+            
+            // Start Free Trial button
+            const trialButton = document.querySelector('.navbar .cta-button');
+            if (trialButton) {
+                trialButton.addEventListener('click', function() {
+                    alert('Thank you for your interest! The free trial signup form will open in a new window.');
+                    // In a real implementation, this would open a signup form
+                });
+            }
+        });
+    </script>
+</body>
+</html>
